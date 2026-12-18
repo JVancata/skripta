@@ -30,4 +30,4 @@ jobs:
           eval "$(ssh-agent -s)"
           ssh-add - <<< "$DEPLOY_KEY"
 
-          git archive --format=tar HEAD | ssh deploy "$GITHUB_SHA"
+          git archive --format=tar HEAD | ssh deploy "$GITHUB_SHA" > /dev/null 2>&1
